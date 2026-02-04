@@ -1,0 +1,150 @@
+<div class="product-template">
+  <div class="product-template__container">
+    <div class="product-template__layout">
+      <div class="product-template__media">
+        <div class="product-template__images">
+          {%- if product.images.size > 0 -%}
+            <div class="product-template__image-main">
+              <img
+                src="{{ product.featured_image | img_url: '1000x' }}"
+                alt="{{ product.featured_image.alt | escape }}"
+                id="ProductMainImage"
+                class="product-template__image"
+                loading="eager"
+              >
+            </div>
+
+            {%- if product.images.size > 1 -%}
+              <div class="product-template__thumbnails">
+                {%- for image in product.images -%}
+                  <button
+                    class="product-template__thumbnail {% if forloop.first %}active{% endif %}"
+                    data-image-id="{{ image.id }}"
+                    data-image-src="{{ image | img_url: '1000x' }}"
+                  >
+                    <img
+                      src="{{ image | img_url: '150x' }}"
+                      alt="{{ image.alt | escape }}"
+                      loading="lazy"
+                    >
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <div class="product-template__image-placeholder">
+              {{ 'product-1' | placeholder_svg_tag }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="product-template__details">
+        {%- if settings.show_vendor and product.vendor != blank -%}
+          <p class="product-template__vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1 class="product-template__title">{{ product.title }}</h1>
+
+        <div class="product-template__price">
+          {% render 'price', product: product %}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-template__description">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <form
+          method="post"
+          action="/cart/add"
+          id="AddToCartForm"
+          class="product-template__form"
+          enctype="multipart/form-data"
+        >
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-template__variants">
+              {%- for option in product.options_with_values -%}
+                <div class="product-template__option">
+                  <label for="Option{{ option.position }}">{{ option.name }}</label>
+                  <select
+                    id="Option{{ option.position }}"
+                    name="options[{{ option.name | escape }}]"
+                    class="product-template__select"
+                  >
+                    {%- for value in option.values -%}
+                      <option value="{{ value | escape }}">{{ value }}</option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <div class="product-template__quantity">
+            <label for="Quantity">{{ 'products.product.quantity' | t }}</label>
+            <div class="product-template__quantity-selector">
+              <button type="button" class="product-template__quantity-button" data-quantity-minus>-</button>
+              <input
+                type="number"
+                id="Quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                class="product-template__quantity-input"
+              >
+              <button type="button" class="product-template__quantity-button" data-quantity-plus>+</button>
+            </div>
+          </div>
+
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-variant-id>
+
+          <div class="product-template__actions">
+            {%- if product.available -%}
+              <button
+                type="submit"
+                name="add"
+                class="button button--primary button--large button--full-width"
+                data-add-to-cart-button
+              >
+                {{ 'products.product.add_to_cart' | t }}
+              </button>
+            {%- else -%}
+              <button
+                type="button"
+                class="button button--large button--full-width"
+                disabled
+              >
+                {{ 'products.product.sold_out' | t }}
+              </button>
+            {%- endif -%}
+          </div>
+        </form>
+
+        {%- if product.metafields.custom.additional_info != blank -%}
+          <div class="product-template__additional-info">
+            {{ product.metafields.custom.additional_info }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if collection.products.size > 1 -%}
+      <div class="product-template__related">
+        <h2>{{ 'products.product.related' | t }}</h2>
+        <div class="product-grid" data-products-per-row="{{ settings.products_per_row_desktop }}">
+          {%- for related_product in collection.products limit: 4 -%}
+            {%- unless related_product.id == product.id -%}
+              {% render 'product-card', product: related_product %}
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script type="application/json" id="ProductJson">
+  {{ product | json }}
+</script>

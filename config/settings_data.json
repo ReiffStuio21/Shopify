@@ -1,0 +1,35 @@
+{
+  "current": {
+    "color_primary": "#2C1810",
+    "color_secondary": "#8B4513",
+    "color_accent": "#D4A574",
+    "color_background": "#FFFFFF",
+    "color_background_secondary": "#F8F6F3",
+    "color_text": "#2C1810",
+    "color_text_secondary": "#6B5D52",
+    "color_text_light": "#FFFFFF",
+    "color_button_primary": "#2C1810",
+    "color_button_primary_text": "#FFFFFF",
+    "font_heading": "assistant_n4",
+    "font_heading_weight": "600",
+    "font_body": "assistant_n4",
+    "font_body_size": "16",
+    "page_width": "1200",
+    "spacing_sections": "80",
+    "products_per_row_desktop": "4",
+    "products_per_row_mobile": "2",
+    "show_vendor": false,
+    "show_secondary_image": true,
+    "cart_type": "drawer",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    }
+  }
+}

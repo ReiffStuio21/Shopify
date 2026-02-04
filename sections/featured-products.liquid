@@ -1,0 +1,88 @@
+<section class="featured-products" data-section-id="{{ section.id }}">
+  <div class="featured-products__container">
+    {%- if section.settings.heading != blank -%}
+      <div class="featured-products__header">
+        <h2 class="featured-products__heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="featured-products__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign collection = collections[section.settings.collection]
+      assign products_to_show = section.settings.products_to_show
+    -%}
+
+    {%- if collection != blank and collection.products_count > 0 -%}
+      <div class="featured-products__grid" data-products-per-row="{{ settings.products_per_row_desktop }}">
+        {%- for product in collection.products limit: products_to_show -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.show_view_all -%}
+        <div class="featured-products__footer">
+          <a href="{{ collection.url }}" class="button button--secondary">
+            {{ section.settings.button_label }}
+          </a>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="featured-products__placeholder">
+        <p>No products found in this collection.</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover our most popular products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Number of products to show",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View All Products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

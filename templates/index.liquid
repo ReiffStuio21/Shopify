@@ -1,0 +1,8 @@
+{% section 'hero' %}
+{% section 'featured-products' %}
+
+<div class="index-sections">
+  {%- for section in section.sections -%}
+    {% render section %}
+  {%- endfor -%}
+</div>

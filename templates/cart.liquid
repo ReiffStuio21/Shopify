@@ -1,0 +1,162 @@
+<div class="cart-template">
+  <div class="cart-template__container">
+    <h1 class="cart-template__title">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="/cart" method="post" class="cart-template__form">
+        <div class="cart-template__items">
+          {%- for item in cart.items -%}
+            <div class="cart-item" data-cart-item data-line="{{ forloop.index }}">
+              <div class="cart-item__image">
+                {%- if item.image -%}
+                  <img
+                    src="{{ item.image | img_url: '300x' }}"
+                    alt="{{ item.image.alt | escape }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+
+              <div class="cart-item__details">
+                <div class="cart-item__info">
+                  <a href="{{ item.url }}" class="cart-item__title">
+                    {{ item.product.title }}
+                  </a>
+
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div class="cart-item__variant">
+                      {{ item.variant.title }}
+                    </div>
+                  {%- endunless -%}
+
+                  {%- if item.properties.size > 0 -%}
+                    <div class="cart-item__properties">
+                      {%- for property in item.properties -%}
+                        {%- assign property_first_char = property.first | slice: 0 -%}
+                        {%- if property.last != blank and property_first_char != '_' -%}
+                          <div>
+                            <strong>{{ property.first }}:</strong> {{ property.last }}
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                <div class="cart-item__price">
+                  <div class="cart-item__price-wrapper">
+                    {%- if item.original_price != item.final_price -%}
+                      <span class="cart-item__price-sale">
+                        {{ item.final_price | money }}
+                      </span>
+                      <span class="cart-item__price-compare">
+                        {{ item.original_price | money }}
+                      </span>
+                    {%- else -%}
+                      <span class="cart-item__price-regular">
+                        {{ item.original_price | money }}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+                <div class="cart-item__quantity">
+                  <div class="cart-item__quantity-selector">
+                    <button
+                      type="button"
+                      class="cart-item__quantity-button"
+                      data-quantity-minus
+                      data-line="{{ forloop.index }}"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      class="cart-item__quantity-input"
+                      data-quantity-input
+                      data-line="{{ forloop.index }}"
+                    >
+                    <button
+                      type="button"
+                      class="cart-item__quantity-button"
+                      data-quantity-plus
+                      data-line="{{ forloop.index }}"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div class="cart-item__total">
+                  {{ item.final_line_price | money }}
+                </div>
+
+                <button
+                  type="button"
+                  class="cart-item__remove"
+                  data-cart-item-remove
+                  data-line="{{ forloop.index }}"
+                  aria-label="{{ 'cart.general.remove' | t }}"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart-template__footer">
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <div class="cart-template__discounts">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="cart-template__discount">
+                  <span>{{ discount.title }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <div class="cart-template__subtotal">
+            <span class="cart-template__subtotal-label">{{ 'cart.general.subtotal' | t }}</span>
+            <span class="cart-template__subtotal-price">{{ cart.total_price | money }}</span>
+          </div>
+
+          {%- if cart.note != blank or cart.cart_level_discount_applications.size > 0 -%}
+            <div class="cart-template__note">
+              <label for="CartNote">{{ 'cart.general.note' | t }}</label>
+              <textarea name="note" id="CartNote" class="cart-template__note-textarea">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div class="cart-template__actions">
+            <button type="submit" name="update" class="button button--secondary">
+              {{ 'cart.general.update' | t }}
+            </button>
+            <button type="submit" name="checkout" class="button button--primary">
+              {{ 'cart.general.checkout' | t }}
+            </button>
+          </div>
+
+          <div class="cart-template__continue">
+            <a href="/collections/all">{{ 'cart.general.continue_shopping' | t }}</a>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="cart-template__empty">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a href="/collections/all" class="button button--primary">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

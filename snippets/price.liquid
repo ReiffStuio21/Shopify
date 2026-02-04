@@ -1,0 +1,22 @@
+<div class="price" data-price>
+  {%- if product.compare_at_price > product.price -%}
+    <span class="price__sale">
+      <span class="price__current">
+        {{ product.price | money }}
+      </span>
+      <span class="price__compare">
+        {{ product.compare_at_price | money }}
+      </span>
+    </span>
+  {%- else -%}
+    <span class="price__regular">
+      {{ product.price | money }}
+    </span>
+  {%- endif -%}
+
+  {%- if product.price_varies -%}
+    <span class="price__from">
+      {{ 'products.product.from' | t }}
+    </span>
+  {%- endif -%}
+</div>

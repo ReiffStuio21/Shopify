@@ -1,0 +1,56 @@
+<div class="collection-template">
+  <div class="collection-template__container">
+    <header class="collection-template__header">
+      <h1 class="collection-template__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-template__description">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+    </header>
+
+    {%- if collection.products_count > 0 -%}
+      <div class="collection-template__toolbar">
+        <div class="collection-template__count">
+          {{ collection.products_count }} {{ 'collections.general.items' | t }}
+        </div>
+
+        <div class="collection-template__sort">
+          <label for="SortBy">{{ 'collections.sorting.title' | t }}</label>
+          <select name="sort_by" id="SortBy" class="collection-template__sort-select">
+            <option value="manual">{{ 'collections.sorting.featured' | t }}</option>
+            <option value="best-selling">{{ 'collections.sorting.best_selling' | t }}</option>
+            <option value="title-ascending">{{ 'collections.sorting.az' | t }}</option>
+            <option value="title-descending">{{ 'collections.sorting.za' | t }}</option>
+            <option value="price-ascending">{{ 'collections.sorting.price_ascending' | t }}</option>
+            <option value="price-descending">{{ 'collections.sorting.price_descending' | t }}</option>
+            <option value="created-descending">{{ 'collections.sorting.date_descending' | t }}</option>
+            <option value="created-ascending">{{ 'collections.sorting.date_ascending' | t }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="collection-template__products">
+        <div class="product-grid" data-products-per-row="{{ settings.products_per_row_desktop }}">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div class="collection-template__pagination">
+          {{ paginate | default_pagination }}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="collection-template__empty">
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- paginate collection.products by 16 -%}
+  {%- comment -%} Collection content here {%- endcomment -%}
+{%- endpaginate -%}
